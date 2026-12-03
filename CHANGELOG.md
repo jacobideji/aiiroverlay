@@ -31,7 +31,7 @@ The following gaps were identified by the v0.33.0 expert-domain audit (CISO, NIS
 - **Post-quantum migration for evidence integrity.** SHA-256 is defensible today but not in 5-10 years as PQC standardization proceeds. PB15 carries a migration note at v0.33.0. v1.1 candidate: NIST PQC algorithm options (CRYSTALS-Dilithium signatures over evidence manifests) per finalized PQC standards.
 - **Insider threat from the AI security team itself.** PB12 covers user-side insider threat; PB23 includes evidence-store access auditing; but there is no explicit scenario for the Evidence Owner exfiltrating Type-A prompts (which often contain PII) or tampering with manifests. v1.1 candidate: named subsection in PB12 or PB23.
 - **Cross-border data transfer for cloud-hosted agents.** GDPR Article 44 / Schrems II implications, US CLOUD Act considerations. Not covered in PB23 or PB10 despite direct relevance to vendor-hosted agents touching EU subjects. v1.1 candidate: PB23 cross-border-transfer subsection; PB10 vendor-data-residency boundary.
-- **Long-running autonomous agents (24/7 operations).** TTSM ≤ 10 minutes for Tier-1 SOC assumes a SOC is staffed. For purely autonomous agents at 3am with the agent owner as the only human in the loop, the M3/M4 activation path requires automation that the framework does not yet specify. `kill-switches/overview.md` carries a qualification note at v0.33.0. v1.1 candidate: automation-trigger discipline for the activation path.
+- **Long-running autonomous agents (24/7 operations).** TTSM ≤ 10 minutes for Tier-1 SOC assumes a SOC is staffed. For purely autonomous agents at 3am with the agent owner as the only human in the loop, the activation path has to be automated. [Playbook 11](playbooks/11-monitoring-detection.md) has specified the trigger rules since v0.9.0 — eight signal-to-mode rows including M3 and M4, and a 60-second fire-to-containment bound — so what is missing is conformance rather than specification: no schema field or validator check requires an adopter in this profile to hold them. `kill-switches/overview.md` carries a corrected qualification note at v0.45.1. v1.1 candidate: make automated activation triggers a recorded and validated MVO-2 element for this profile.
 - **Formal decision-rights specification.** Framework names the canonical convening triad (CISO + General Counsel + Incident Commander) but does not specify who can declare an incident, who can stand down a false-positive determination, who can escalate or de-escalate Kill-Switch Modes, or who holds the tie-break vote when the triad disagrees. These are currently org-defined via RACI / charter / governance policy. `framework/04-materiality-and-disclosure.md` carries a qualification note at v0.33.0. v1.1 candidate: a formal decision-rights subsection (declare / stand-down / escalate / tie-break authorities) or a Decision-Rights template that customers can populate.
 
 ## [0.45.0] · 2026-11-21 · The level the validator could not check
@@ -1380,7 +1380,8 @@ The founding release. Establishes the thesis, the framework core, the triage dis
 - `templates/ai-bom.yaml`: machine-readable AI Bill of Materials.
 - `templates/agent-privilege-matrix.csv`: Tier 0, 1, and 2 example mapping.
 
-[Unreleased]: https://github.com/jacobideji/aiiroverlay/compare/v0.45.0...HEAD
+[Unreleased]: https://github.com/jacobideji/aiiroverlay/compare/v0.45.1...HEAD
+[0.45.1]: https://github.com/jacobideji/aiiroverlay/releases/tag/v0.45.1
 [0.45.0]: https://github.com/jacobideji/aiiroverlay/releases/tag/v0.45.0
 [0.44.0]: https://github.com/jacobideji/aiiroverlay/releases/tag/v0.44.0
 [0.43.0]: https://github.com/jacobideji/aiiroverlay/releases/tag/v0.43.0
