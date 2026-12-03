@@ -141,7 +141,7 @@ The AI IR Overlay was developed through the *AI IR Overlay* LinkedIn newsletter 
 - ISO/IEC 27035 (multi-part series): *Information security incident management* (the general IR discipline that the AI IR Overlay extends for AI agents; referenced as a base discipline in `framework/01-minimum-viable-overlay.md`)
 - ISO/IEC 42001:2023: *Information technology, Artificial intelligence, Management system* (AIMS)
 - EU AI Act (Regulation 2024/1689), Article 26 obligations for deployers
-- MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems): adjacent prior art on AI threat modeling. Not currently mapped in the crosswalks; an ATLAS crosswalk is welcome as a community contribution
+- MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems): adjacent prior art on AI threat modeling. Mapped in [`offensive-lens/crosswalks/mitre-atlas.md`](offensive-lens/crosswalks/mitre-atlas.md), transcribed from ATLAS v5.6.0 (`atlas-data` v2026.10); the [Transferable Indicator Set](evidence/transferable-indicators.md) requires an ATLAS technique label on every indicator class
 
 ## Acronyms
 
