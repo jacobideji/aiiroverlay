@@ -34,6 +34,22 @@ The following gaps were identified by the v0.33.0 expert-domain audit (CISO, NIS
 - **Long-running autonomous agents (24/7 operations).** TTSM ≤ 10 minutes for Tier-1 SOC assumes a SOC is staffed. For purely autonomous agents at 3am with the agent owner as the only human in the loop, the activation path has to be automated. [Playbook 11](playbooks/11-monitoring-detection.md) has specified the trigger rules since v0.9.0 — eight signal-to-mode rows including M3 and M4, and a 60-second fire-to-containment bound — so what is missing is conformance rather than specification: no schema field or validator check requires an adopter in this profile to hold them. `kill-switches/overview.md` carries a corrected qualification note at v0.45.1. v1.1 candidate: make automated activation triggers a recorded and validated MVO-2 element for this profile.
 - **Formal decision-rights specification.** Framework names the canonical convening triad (CISO + General Counsel + Incident Commander) but does not specify who can declare an incident, who can stand down a false-positive determination, who can escalate or de-escalate Kill-Switch Modes, or who holds the tie-break vote when the triad disagrees. These are currently org-defined via RACI / charter / governance policy. `framework/04-materiality-and-disclosure.md` carries a qualification note at v0.33.0. v1.1 candidate: a formal decision-rights subsection (declare / stand-down / escalate / tie-break authorities) or a Decision-Rights template that customers can populate.
 
+## [0.45.1] · 2026-12-03 · Two statements about other files
+
+### Fixed
+
+- **`kill-switches/overview.md` told adopters of autonomous agents that the M3/M4 automation path was undefined.** Playbook 11 had defined it since v0.9.0 on 2026-06-25, twenty-four releases earlier: eight signal-to-mode rows, two landing on M4 Full Disable and one on M3 Tool Tiering, a 60-second fire-to-containment bound, and the AI-BOM `guardrails` fields each rule is recorded under. The note was not stale, it was wrong when written, and it sent the reader who most needed that mapping away from it. It now links the mapping and states what is genuinely open: no schema field or validator check requires an adopter in this profile to hold those rules, so v1.1 owes conformance, not specification. The v1.1 backlog entry, which repeated the same claim, is corrected with it.
+- **Playbook 11 said its own 60-second rule was enforced in `kill-switches/overview.md`.** That file does not mention 60 seconds anywhere, carries no detection-trigger content, and does not reference Playbook 11 in its own Related list. Each document deferred to the other. The entry now names what `overview.md` does hold, the ≤ 10-minute TTA targets, and attributes the 60-second bound to the playbook that states and measures it.
+- **`README.md` solicited a MITRE ATLAS crosswalk that the repository already ships.** `offensive-lens/crosswalks/mitre-atlas.md` is transcribed from ATLAS v5.6.0, `atlas-data` v2026.10. Two documents already depend on it: `README.md` itself, thirty-seven lines earlier, and `evidence/transferable-indicators.md`, whose derivation rule 3 makes an ATLAS label mandatory on every indicator class.
+
+### Why now
+
+Both are a document describing a second document's contents instead of linking to them. Neither is visible to the thirteen repository checks, and that is not an oversight in them: *"the 60-second latency requirement is enforced here"* is prose about another file's semantics, and the only general detector is reading both files.
+
+What is new is the age. The Playbook 11 pair has been inconsistent since 2026-06-25, through fifteen later commits to `kill-switches/overview.md` and five to the playbook. A defect that survives that long is not subtle; it survives because no review opened the two files in the same pass, which is the argument for reviewing by claim rather than by file.
+
+No control, mode, playbook, technique, crosswalk cell, schema field or line of reference-implementation logic changes. Only the statements other files make about them.
+
 ## [0.45.0] · 2026-11-21 · The level the validator could not check
 
 ### Added
