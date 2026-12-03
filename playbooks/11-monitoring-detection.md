@@ -212,7 +212,7 @@ These are the highest-frequency failure modes specific to AI agent monitoring. E
 - **The Minimum Viable Overlay:** [`framework/01-minimum-viable-overlay.md`](../framework/01-minimum-viable-overlay.md). MVO-1 Inventory drives signal coverage; MVO-3 Evidence Set is what detection events become.
 - **The Mental Model:** [`framework/02-mental-model.md`](../framework/02-mental-model.md). Clauses 1, 3, and 4 (Acts, Retrieves, Changes) shape the three signal families.
 - **The Maturity Roadmap:** [`framework/03-maturity-roadmap.md`](../framework/03-maturity-roadmap.md). Level 4 (Resilient) requires monitoring trend lines, not just rule presence.
-- **Kill-Switch Modes:** [`kill-switches/overview.md`](../kill-switches/overview.md). The modes detection triggers into. The 60-second latency requirement is enforced here.
+- **Kill-Switch Modes:** [`kill-switches/overview.md`](../kill-switches/overview.md). The modes detection triggers into, and the ≤ 10-minute TTA targets for reaching them. The 60-second fire-to-containment bound is this playbook's own requirement, stated above and measured per rule.
 - **Minimum Evidence Set:** [`evidence/minimum-evidence-set.md`](../evidence/minimum-evidence-set.md). Detection events are Type B precursors and Type E artifacts.
 - **AI-BOM template:** [`templates/ai-bom.yaml`](../templates/ai-bom.yaml). The `guardrails` and `logging` sections document the rules and their calibration.
 - **Agent Privilege Matrix:** [`templates/agent-privilege-matrix.csv`](../templates/agent-privilege-matrix.csv). Tier-2 tools are the priority targets for the first detection rule on every agent.
